@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import OutpostKit
 import SwiftUI
 
@@ -116,19 +117,19 @@ struct GeneralSettings: View {
 }
 
 struct UpdateSettings: View {
-    @State private var autoChecks: Bool = Updater.shared.automaticallyChecks
+    @State private var autoChecks: Bool = AppUpdater.shared.automaticallyChecks
 
     var body: some View {
         Section("Software Updates") {
             Toggle("Automatically check for updates", isOn: $autoChecks)
                 .onChange(of: autoChecks) { _, newValue in
-                    Updater.shared.automaticallyChecks = newValue
+                    AppUpdater.shared.automaticallyChecks = newValue
                 }
 
             Button("Check Now…") {
-                Updater.shared.checkForUpdates()
+                AppUpdater.shared.checkForUpdates()
             }
-            .disabled(!Updater.shared.isAvailable)
+            .disabled(!AppUpdater.shared.isAvailable)
         }
     }
 }

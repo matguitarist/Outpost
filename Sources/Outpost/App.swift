@@ -1,4 +1,5 @@
 import AppKit
+import AppShellUpdates
 import LogKit
 import SwiftUI
 
@@ -23,7 +24,7 @@ struct OutpostApp: App {
             CommandGroup(replacing: .newItem) {}
             PageCommands(pages: SidebarItem.allCases, title: \.title) { model.sidebar = $0 }
             StandardCommands(app: "Outpost", repository: "matguitarist/Outpost",
-                             updates: AppUpdates(isAvailable: Updater.shared.isAvailable) { Updater.shared.checkForUpdates() },
+                             updates: AppUpdates(isAvailable: AppUpdater.shared.isAvailable) { AppUpdater.shared.checkForUpdates() },
                              log: .page { model.sidebar = .log })
         }
 
@@ -47,7 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate()
-        _ = Updater.shared
+        _ = AppUpdater.shared
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

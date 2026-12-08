@@ -5,7 +5,8 @@ let package = Package(
     name: "Outpost",
     platforms: [.macOS(.v26)],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+        // Sparkle updates, the language picker and window behavior, shared by my Mac apps. Brings Sparkle.
+        .package(url: "https://github.com/matguitarist/AppShellKit", from: "0.1.0"),
         // The Activity Log's viewer, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/LogKit", from: "0.6.0"),
         // Runs ssh, shared by my Mac apps.
@@ -17,7 +18,7 @@ let package = Package(
                                                    .product(name: "ProcessKit", package: "ProcessKit")]),
         .executableTarget(
             name: "Outpost",
-            dependencies: ["OutpostKit", .product(name: "Sparkle", package: "Sparkle"),
+            dependencies: ["OutpostKit", .product(name: "AppShellUpdates", package: "AppShellKit"),
                            .product(name: "LogKitUI", package: "LogKit")],
             // App code runs on the main thread unless you say otherwise.
             swiftSettings: [.defaultIsolation(MainActor.self)],
